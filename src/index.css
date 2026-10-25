@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+@layer base {
+  /* Requirement 2 & 4: Strict Bengali numeral 700 bold weight across all numbers (০-৯).
+     Never use 500 or 600 for numbers in Hind Siliguri. Strictly 700 bold weight. */
+  @font-face {
+    font-family: 'BengaliNumerals700';
+    src: local('Hind Siliguri Bold'), local('HindSiliguri-Bold'), local('Noto Sans Bengali Bold');
+    unicode-range: U+09E6-09EF, U+09F2-09FB, U+0030-0039;
+    font-weight: 700;
+    font-display: swap;
+  }
+
+  :root {
+    --font-bengali: 'BengaliNumerals700', 'Hind Siliguri', 'Noto Sans Bengali', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  html.font-scale-small {
+    font-size: 13.5px;
+  }
+
+  html.font-scale-medium {
+    font-size: 16px;
+  }
+
+  html.font-scale-large {
+    font-size: 18.5px;
+  }
+
+  html.font-scale-xlarge {
+    font-size: 21px;
+  }
+
+  body {
+    font-family: var(--font-bengali);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-weight: 400;
+  }
+
+  /* Universal bold styling for any numerical content */
+  .num-bold, [data-num], td.num, span.num {
+    font-weight: 700 !important;
+    font-feature-settings: "tnum" 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* High contrast typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+
+  button, input, select, textarea {
+    font-family: inherit;
+  }
+}
+
+/* Light / Dark Mode root styling */
+html.dark {
+  color-scheme: dark;
+}
+html.dark body {
+  background-color: #020617;
+  color: #f8fafc;
+}
+
+html.light {
+  color-scheme: light;
+}
+html.light body {
+  background-color: #f1f5f9;
+  color: #0f172a;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(16, 185, 129, 0.7);
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: inline-flex;
+  white-space: nowrap;
+  animation: marquee 20s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Requirement 14: Glowing Bottom Navigation Menu */
+.glowing-nav-menu {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(16px);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  box-shadow: 0 0 25px rgba(16, 185, 129, 0.15), 0 8px 32px rgba(0, 0, 0, 0.6);
+}
+
+.glowing-nav-item-active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.25), rgba(5, 150, 105, 0.15));
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  box-shadow: 0 0 15px rgba(16, 185, 129, 0.35);
+  color: #34d399 !important;
+}
+
+/* Requirement 11: Colorful Icons with subtle hover micro-motion */
+.icon-motion {
+  transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s ease;
+}
+.icon-motion:hover {
+  transform: scale(1.15) rotate(3deg);
+}
+
+/* Pull to refresh spinner animation */
+@keyframes pullSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+.pull-refresh-spin {
+  animation: pullSpin 0.75s linear infinite;
+}

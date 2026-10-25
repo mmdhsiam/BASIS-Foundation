@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <defs>
+    <!-- Outer Shield Gradient -->
+    <linearGradient id="shieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#047857" />
+      <stop offset="50%" stop-color="#059669" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </linearGradient>
+
+    <!-- Gold Foil Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fef08a" />
+      <stop offset="35%" stop-color="#f59e0b" />
+      <stop offset="70%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#b45309" />
+    </linearGradient>
+
+    <!-- Emerald Glow Gradient -->
+    <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+
+    <!-- Radial Center Glow -->
+    <radialGradient id="centerGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="85%" stop-color="#020617" />
+      <stop offset="100%" stop-color="#064e3b" />
+    </radialGradient>
+
+    <!-- Subtle Drop Shadow -->
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity="0.4" />
+    </filter>
+  </defs>
+
+  <!-- Outer Circle Border with Golden Laurel Teeth -->
+  <circle cx="60" cy="60" r="56" fill="url(#shieldGrad)" stroke="url(#goldGrad)" stroke-width="2.5" filter="url(#shadow)" />
+  <circle cx="60" cy="60" r="51" fill="none" stroke="url(#goldGrad)" stroke-width="1.2" stroke-dasharray="3 2" />
+
+  <!-- Inner Dark Blue/Slate Dial -->
+  <circle cx="60" cy="60" r="47" fill="url(#centerGlow)" />
+
+  <!-- Decorative Golden Laurel Branches (Left & Right) -->
+  <g fill="url(#goldGrad)" opacity="0.85">
+    <!-- Left Leaves -->
+    <path d="M22 62 C20 54, 25 46, 30 42 C28 47, 28 54, 32 58 Z" />
+    <path d="M26 42 C24 35, 30 28, 36 26 C33 30, 33 37, 38 40 Z" />
+    <path d="M35 28 C35 21, 42 16, 49 16 C45 20, 44 26, 48 30 Z" />
+    <!-- Right Leaves -->
+    <path d="M98 62 C100 54, 95 46, 90 42 C92 47, 92 54, 88 58 Z" />
+    <path d="M94 42 C96 35, 90 28, 84 26 C87 30, 87 37, 82 40 Z" />
+    <path d="M85 28 C85 21, 78 16, 71 16 C75 20, 76 26, 72 30 Z" />
+  </g>
+
+  <!-- Stylized Emblem: Intertwined B & F Monogram with Savings Sprout -->
+  <!-- Letter 'B' / Foundation Shield Pillar -->
+  <path d="M42 36 L56 36 C63 36, 68 39, 68 45 C68 49, 65 52, 60 53 C66 54, 70 58, 70 65 C70 73, 62 76, 54 76 L42 76 Z" 
+        fill="none" stroke="url(#goldGrad)" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M42 54 L58 54" stroke="url(#goldGrad)" stroke-width="3.5" stroke-linecap="round" />
+
+  <!-- Central Growing Sprout (Prosperity & Savings) -->
+  <path d="M60 62 C53 58, 48 48, 52 40 C60 44, 61 54, 60 62 Z" fill="url(#emeraldGrad)" />
+  <path d="M60 62 C67 58, 72 48, 68 40 C60 44, 59 54, 60 62 Z" fill="#34d399" />
+  <circle cx="60" cy="38" r="3.5" fill="url(#goldGrad)" />
+
+  <!-- Foundation Supporting Arch / Cooperative Hands Base -->
+  <path d="M38 78 C50 86, 70 86, 82 78 C76 89, 44 89, 38 78 Z" fill="url(#goldGrad)" />
+
+  <!-- Five Star Trust Emblem on Top -->
+  <polygon points="60,20 62,24 66,24 63,27 64,31 60,28 56,31 57,27 54,24 58,24" fill="url(#goldGrad)" />
+  <polygon points="48,24 49,27 52,27 50,29 51,32 48,30 45,32 46,29 44,27 47,27" fill="url(#goldGrad)" opacity="0.8" transform="scale(0.8) translate(12, 5)" />
+  <polygon points="72,24 73,27 76,27 74,29 75,32 72,30 69,32 70,29 68,27 71,27" fill="url(#goldGrad)" opacity="0.8" transform="scale(0.8) translate(18, 5)" />
+
+  <!-- Bottom Ribbon text banner -->
+  <path d="M32 94 L60 89 L88 94 L84 100 L60 95 L36 100 Z" fill="url(#goldGrad)" />
+  <text x="60" y="96" font-family="'Plus Jakarta Sans', Arial, sans-serif" font-size="5.5" font-weight="900" fill="#020617" text-anchor="middle" letter-spacing="1">BASIS</text>
+</svg>
